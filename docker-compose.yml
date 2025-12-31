@@ -1,0 +1,19 @@
+services:
+  # Database Service
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: reviewappdb
+    ports:
+      - "5400:5432"
+
+  # PHP Application Service
+  app:
+    build: .
+    ports:
+      - "5001:80"
+    depends_on:
+      - db
